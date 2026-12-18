@@ -1,4 +1,4 @@
-"""Usage: tools/docs_to_wiki.py wiki [path-to-lib_pico_usb_ip_staging]
+"""Usage: tools/docs_to_wiki.py wiki [path-to-lib_pico_usb_rc1]
 
 Turn lib_pico_usb docs into wiki pages: page names without .md, links
 between converted pages kept as wiki links, images copied beside the pages,
@@ -7,8 +7,8 @@ the wiki shows the page name as the title. Pages without a contents list
 get one, built from their ## headings."""
 import os, re, shutil, sys
 
-SRC = sys.argv[2] if len(sys.argv) > 2 else "../lib_pico_usb_ip_staging"
-BLOB = "https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/"
+SRC = sys.argv[2] if len(sys.argv) > 2 else "../lib_pico_usb_rc1"
+BLOB = "https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/"
 OUT = sys.argv[1]
 FENCE = re.compile(r"^\s*(```|~~~)")
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)\)")
