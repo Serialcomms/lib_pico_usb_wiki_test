@@ -13,6 +13,7 @@ OUT = sys.argv[1]
 FENCE = re.compile(r"^\s*(```|~~~)")
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)\)")
 IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".gif", ".svg")
+WIKI_LINK = re.compile(r"\]\(https://github\.com/[^)]*/wiki/?\)")
 
 # (group, [(source, page)]): the order here is the sidebar's order
 GROUPS = [
@@ -75,9 +76,17 @@ def relink(match, here):
     return f"{bang}[{text}]({new}{'#' + frag if frag else ''})"
 
 
+def drop_wiki_pointer(text):
+    """Remove the paragraph that points readers at the wiki: on the wiki
+    itself it would link to its own pages"""
+    paragraphs = text.split("\n\n")
+    return "\n\n".join(p for p in paragraphs if not WIKI_LINK.search(p))
+
+
 def convert(here):
     out, in_fence, dropped_h1 = [], False, False
-    for line in open(os.path.join(SRC, here)).read().split("\n"):
+    source = drop_wiki_pointer(open(os.path.join(SRC, here)).read())
+    for line in source.split("\n"):
         if FENCE.match(line):
             in_fence = not in_fence
         if not in_fence:
