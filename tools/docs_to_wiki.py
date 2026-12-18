@@ -8,7 +8,8 @@ import os, re, sys
 
 SRC = sys.argv[2] if len(sys.argv) > 2 else "../lib_pico_usb_ip_staging"
 BLOB = "https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/"
-PAGES = {"docs/USING.md": "Using", "docs/HOST_WINDOWS.md": "Host-Windows", "docs/DESIGN.md": "Design"}
+PAGES = {"docs/USING.md": "Using", "docs/HOST_WINDOWS.md": "Host-Windows", "docs/DESIGN.md": "Design",
+         "docs/TIMING.md": "Timing"}
 OUT = sys.argv[1]
 FENCE = re.compile(r"^\s*(```|~~~)")
 
@@ -77,4 +78,5 @@ the sidebar lists them and their sections.
 * [Using](Using): adding the library to a project, the class APIs, configuration
 * [Host Windows](Host-Windows): Windows hosts, and recovering from cached driver failures
 * [Design](Design): how the stack is built
+* [Timing](Timing): packets in a frame, and the hand-over to the async workers
 """)
